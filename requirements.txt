@@ -1,0 +1,6 @@
+Flask3.0.0
+PyMuPDF1.23.8
+scikit-learn1.3.2
+pandas2.1.4
+numpy1.26.2
+Werkzeug3.0.1

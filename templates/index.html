@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Resume Analyzer</h1>
+            <p>Optimize your resume for the Applicant Tracking System (ATS)</p>
+        </header>
+
+        <!-- Flash messages for errors -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-messages">
+              {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <main class="upload-section">
+            <form action="{{ url_for('analyze') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
+                
+                <div class="form-group">
+                    <label for="resume">1. Upload Resume (PDF Only)</label>
+                    <div class="file-drop-area">
+                        <span class="fake-btn">Choose File</span>
+                        <span class="file-msg">or drag and drop here</span>
+                        <input class="file-input" type="file" name="resume" id="resume" accept=".pdf" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="jd_text">2. Paste Job Description</label>
+                    <textarea name="jd_text" id="jd_text" rows="6" placeholder="Paste the job description here..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary" id="analyzeBtn">Analyze Resume</button>
+            </form>
+            
+            <!-- Loading Spinner -->
+            <div id="loader" class="loader-container hidden">
+                <div class="spinner"></div>
+                <p>Analyzing with AI...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

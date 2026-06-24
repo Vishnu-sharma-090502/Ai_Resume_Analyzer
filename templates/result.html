@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Report | AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container dashboard">
+        <header class="dashboard-header">
+            <h1>Analysis Report</h1>
+            <div class="header-actions">
+                <a href="{{ url_for('index') }}" class="btn-secondary">Analyze Another</a>
+                <button onclick="window.print()" class="btn-primary">Download Report</button>
+            </div>
+        </header>
+
+        <main class="report-grid">
+            <!-- Score Cards -->
+            <div class="card score-card">
+                <h2>ATS Score</h2>
+                <div class="score-circle">
+                    <div class="score-text">
+                        <span class="number">{{ ats_score }}</span><span class="percent">%</span>
+                    </div>
+                </div>
+                <p class="score-desc">Overall match with the Job Description.</p>
+            </div>
+
+            <div class="card score-card">
+                <h2>Keyword Match</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: {{ match_percentage }}%"></div>
+                </div>
+                <h3 class="stat-number">{{ match_percentage }}%</h3>
+                <p class="score-desc">Semantic similarity based on TF-IDF analysis.</p>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="card full-width">
+                <h2>Technical Skills Detected</h2>
+                <div class="skills-container">
+                    <div class="skills-box matched">
+                        <h3>Matched Skills ({{ matched_skills|length }})</h3>
+                        <div class="badges">
+                            {% if matched_skills %}
+                                {% for skill in matched_skills %}
+                                    <span class="badge success">{{ skill|title }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <p class="empty-msg">No matching technical skills found.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="skills-box missing">
+                        <h3>Missing Skills ({{ missing_skills|length }})</h3>
+                        <div class="badges">
+                            {% if missing_skills %}
+                                {% for skill in missing_skills %}
+                                    <span class="badge danger">{{ skill|title }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <p class="empty-msg">Great! You have all the key technical skills.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestions Section -->
+            <div class="card full-width">
+                <h2>Improvement Suggestions</h2>
+                <ul class="suggestions-list">
+                    {% for suggestion in suggestions %}
+                        <li>{{ suggestion }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
