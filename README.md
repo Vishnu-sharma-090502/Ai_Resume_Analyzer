@@ -202,7 +202,7 @@ Upload a resume, paste a job description, and receive instant ATS insights.
 
 📧 [Vishnusharma090502@gmail.com](mailto:Vishnusharma090502@gmail.com)
 
-🔗 LinkedIn: Add Your LinkedIn URL
+🔗 LinkedIn: https://www.linkedin.com/in/vishnu-sharma090502/
 
 🔗 GitHub: https://github.com/Vishnu-sharma-090502
 
