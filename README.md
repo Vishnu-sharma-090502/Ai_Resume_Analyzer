@@ -1,113 +1,213 @@
-AI Resume Analyzer
+# 🚀 AI Resume Analyzer
 
-Project Overview
+An intelligent ATS (Applicant Tracking System) Resume Analyzer built with Python and Flask that evaluates resumes against job descriptions using Natural Language Processing (NLP). The application calculates ATS scores, extracts skills, identifies skill gaps, and provides actionable recommendations to improve resume effectiveness.
 
-The AI Resume Analyzer is a comprehensive web-based application built with Python and Flask. It acts as an automated tool to evaluate a candidate's resume (PDF) against a specific Job Description (JD). By leveraging Natural Language Processing (NLP) techniques like TF-IDF and Cosine Similarity, the application provides an ATS (Applicant Tracking System) score, detects technical skills, identifies missing skills, and provides actionable suggestions for resume improvement.
+---
 
-This project is highly suitable for Computer Science freshers looking to showcase backend logic, text processing, and full-stack integration without relying on complex, external cloud APIs.
+## 📌 Features
 
-Features
+✅ PDF Resume Parsing using PyMuPDF
 
-PDF Extraction: Reads and parses text directly from uploaded PDF resumes.
+✅ ATS Score Calculation (0–100)
 
-ATS Score Generation: Calculates an overall match score out of 100 based on similarity and skill alignment.
+✅ NLP-Based Resume & Job Description Matching
 
-Skill Extraction: Matches extracted text against a pre-defined database of critical technical skills.
+✅ Technical Skill Extraction
 
-Missing Skills Detection: Compares candidate skills against job requirements and highlights skill gaps.
+✅ Missing Skill Detection
 
-Smart Suggestions: Provides rule-based recommendations on resume length, keywords, and format to improve hiring chances.
+✅ Resume Improvement Suggestions
 
-Professional Dashboard: An intuitive, responsive UI with visual score indicators and downloadable reports.
+✅ Interactive Analytics Dashboard
 
-Technologies Used
+✅ Responsive and Modern UI
 
-Backend: Python 3, Flask framework
+✅ Fast & Lightweight Flask Backend
 
-Data Processing: Pandas, NumPy
+---
 
-Machine Learning (NLP): Scikit-learn (TF-IDF Vectorizer, Cosine Similarity)
+## 🖼️ Project Demo
 
-PDF Processing: PyMuPDF (fitz)
+### Resume Analysis Dashboard
 
-Frontend: HTML5, CSS3, JavaScript (Vanilla)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f32145f3-d7d2-4996-ab21-cb7614bd9a22" />
 
-Folder Structure
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/801adb3d-e804-4ee3-b7c9-2500a7ecd90d" />
 
+---
+
+## 🛠️ Tech Stack
+
+### Backend
+
+* Python
+* Flask
+
+### NLP & Data Processing
+
+* Scikit-learn
+* TF-IDF Vectorization
+* Cosine Similarity
+* Pandas
+* NumPy
+
+### PDF Processing
+
+* PyMuPDF (fitz)
+
+### Frontend
+
+* HTML5
+* CSS3
+* JavaScript
+
+### Tools
+
+* Git
+* GitHub
+* VS Code
+
+---
+
+## 📂 Project Structure
+
+```text
 AI_Resume_Analyzer/
 │
-├── app.py                   # Main Flask application logic & routing
-├── requirements.txt         # Project dependencies
-├── README.md                # Project documentation
+├── app.py
+├── requirements.txt
+├── README.md
 │
 ├── models/
-│   ├── ats_score.py         # Algorithm for calculating final ATS score
-│   ├── skill_matcher.py     # NLP logic for similarity and skill detection
-│   └── suggestions.py       # Rule-based engine for resume feedback
+│   ├── ats_score.py
+│   ├── skill_matcher.py
+│   └── suggestions.py
 │
 ├── utils/
-│   ├── pdf_reader.py        # PyMuPDF integration for text extraction
-│   └── text_processor.py    # Text cleaning and normalization helpers
+│   ├── pdf_reader.py
+│   └── text_processor.py
 │
 ├── templates/
-│   ├── index.html           # Landing page with upload forms
-│   └── result.html          # Dashboard for visualizing analysis results
+│   ├── index.html
+│   └── result.html
 │
 ├── static/
 │   ├── css/
-│   │   └── style.css        # Custom responsive styling
+│   │   └── style.css
 │   │
 │   ├── js/
-│   │   └── script.js        # Form validation and dynamic UI elements
+│   │   └── script.js
 │   │
-│   └── uploads/             # Temporary folder for PDF storage
+│   └── uploads/
 │
-└── screenshots/             # Folder for saving project images (empty initially)
+└── screenshots/
+```
 
+---
 
-Installation Steps
+## ⚙️ Installation
 
-Clone the Repository
-Download or clone this folder to your local machine.
+### Clone Repository
 
-Create a Virtual Environment (Recommended)
-Open your terminal in the project directory and run:
+```bash
+git clone https://github.com/Vishnu-sharma-090502/Ai_Resume_Analyzer.git
 
+cd Ai_Resume_Analyzer
+```
+
+### Create Virtual Environment
+
+```bash
 python -m venv venv
+```
 
+### Activate Environment
 
-Activate the environment:
+#### Windows
 
-On Windows: venv\Scripts\activate
+```bash
+venv\Scripts\activate
+```
 
-On Mac/Linux: source venv/bin/activate
+#### Mac/Linux
 
-Install Dependencies
+```bash
+source venv/bin/activate
+```
 
+### Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
+---
 
-How to Run
+## ▶️ Run Application
 
-Ensure your terminal is in the AI_Resume_Analyzer folder and the virtual environment is active.
-
-Run the application:
-
+```bash
 python app.py
+```
 
+Open:
 
-Open your browser and navigate to: http://127.0.0.1:5000
+```text
+http://127.0.0.1:5000
+```
 
-Upload a PDF resume, paste a job description, and click "Analyze Resume".
+Upload a resume, paste a job description, and receive instant ATS insights.
 
-Future Enhancements
+---
 
-: ![alt text](screenshots/Home_Page.png),![alt text](<screenshots/Home_Page_1.png>)
+## 🔍 How It Works
 
-Integrate a database (SQLite/PostgreSQL) to save analysis history.
+1. Upload Resume (PDF)
+2. Extract Resume Text
+3. Parse Job Description
+4. Apply TF-IDF Vectorization
+5. Calculate Cosine Similarity
+6. Extract Skills
+7. Detect Missing Skills
+8. Generate ATS Score
+9. Display Recommendations
 
-Implement more advanced Named Entity Recognition (NER) using spaCy for deeper skill extraction.
+---
 
-Support DOCX file uploads alongside PDFs.
+## 📈 Key Highlights
 
-Add user authentication for personalized dashboards.
+* Automated Resume Screening
+* ATS Compatibility Analysis
+* NLP-Based Matching Engine
+* Skill Gap Identification
+* Recruiter-Friendly Reports
+* Real-Time Analysis
+
+---
+
+## 🚀 Future Enhancements
+
+* User Authentication
+* Resume History Tracking
+* SQLite/PostgreSQL Integration
+* DOCX Resume Support
+* Advanced NLP with spaCy
+* AI-Powered Resume Recommendations
+* Export Reports as PDF
+
+---
+
+## 👨‍💻 Author
+
+**Vishnu Sharma**
+
+📧 [Vishnusharma090502@gmail.com](mailto:Vishnusharma090502@gmail.com)
+
+🔗 LinkedIn: Add Your LinkedIn URL
+
+🔗 GitHub: https://github.com/Vishnu-sharma-090502
+
+---
+
+## ⭐ Support
+
+If you found this project useful, consider giving it a ⭐ on GitHub.
